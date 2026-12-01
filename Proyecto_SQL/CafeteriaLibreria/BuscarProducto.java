@@ -8,7 +8,7 @@ import java.sql.SQLException;
 public class BuscarProducto {
     
     //CONSULTA 2: BUSCAR PRODUCTO POR ID
-    public static void buscaProducto(int id){
+    public static void buscarProducto(int id){
         
         String sql="SELECT id_producto, nombre, precio, stock, autor FROM productos WHERE id_prducto" + id;
         
