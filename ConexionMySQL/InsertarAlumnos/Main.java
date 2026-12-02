@@ -8,29 +8,64 @@ public class Main {
 
         Scanner sc = new Scanner(System.in);
 
-        //1.MOSTRAR TÍTULO
-        System.out.println("=== INTSERTAR ALUMNO ===");
+        System.out.println("=== GESTIÓN DE ALUMNOS ===");
+        System.out.println("1. Insertar alumno");
+        System.out.println("2. Modificar alumno");
+        System.out.print("Seleccione una opción: ");
 
-        //2.. PEDIR DATOS
-        System.out.println("Nombre: ");
-        String nombre = sc.nextLine();
+        int opcion = Integer.parseInt(sc.nextLine());
 
-        System.out.println("Apellidos: ");
-        String apellidos = sc.nextLine();
+        switch (opcion) {
 
-        System.out.print("Curso: ");
-        String curso = sc.nextLine();
+            case 1:
 
-        System.out.println("Edad: ");
-        int edad = Integer.parseInt(sc.nextLine());
+                System.out.println("\n=== INSERTAR ALUMNO ===");
 
-        //3. Crear objeto InsertarAlumnos: Gracias a este objeto podremos utilizar los métodos de esa clase.
-        InsertarAlumnos insertar = new InsertarAlumnos();
+                System.out.print("Nombre: ");
+                String nombre = sc.nextLine();
 
-        insertar.insertarAlumnos(nombre, apellidos, curso, edad);
+                System.out.print("Apellidos: ");
+                String apellidos = sc.nextLine();
+
+                System.out.print("Curso: ");
+                String curso = sc.nextLine();
+
+                System.out.print("Edad: ");
+                int edad = Integer.parseInt(sc.nextLine());
+
+                InsertarAlumnos insertar = new InsertarAlumnos();
+                insertar.insertarAlumnos(nombre, apellidos, curso, edad);
+
+                break;
+
+            case 2:
+
+                System.out.println("\n=== MODIFICAR ALUMNO ===");
+
+                System.out.print("ID del alumno: ");
+                int id = Integer.parseInt(sc.nextLine());
+
+                System.out.print("Nuevo nombre: ");
+                nombre = sc.nextLine();
+
+                System.out.print("Nuevos apellidos: ");
+                apellidos = sc.nextLine();
+
+                System.out.print("Nuevo curso: ");
+                curso = sc.nextLine();
+
+                System.out.print("Nueva edad: ");
+                edad = Integer.parseInt(sc.nextLine());
+
+                ModificarAlumno modificar = new ModificarAlumno();
+                modificar.modificarAlumno(id, nombre, apellidos, curso, edad);
+
+                break;
+
+            default:
+                System.out.println("Opción no válida.");
+        }
 
         sc.close();
-
     }
-
 }
