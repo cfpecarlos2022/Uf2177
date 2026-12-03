@@ -1,0 +1,61 @@
+package alumnos;
+
+import conexion.Conexion;
+
+// Importamos las clases JDBC
+import java.sql.Connection;
+import java.sql.Statement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.sql.PreparedStatement;
+
+public class InsertarAlumnos {
+
+    public static void insertarAlumno(int id,
+            String nombre,
+            int edad,
+            String ciudad,
+            double nota,
+            String genero,
+            String situacion) {
+
+        // Consulta SQL con parámetros
+        String sql = """
+                      INSERT INTO alumnos
+                      (id_alumno, nombre, edad, ciudad,
+                      nota, genero, situacion)
+                     VALUES(?, ?, ?, ?, ?, ?, ?)
+                      """;
+        
+        try{
+            
+            // BLOQUE 1: Conectar con MySQL
+            Connection con = Conexion.conectar();
+
+            // BLOQUE 2: Preparar la consulta
+            PreparedStatement ps = con.prepareStatement(sql);
+            
+             // BLOQUE 3: Introducir los valores
+            ps.setInt(1, id);
+            ps.setString(2, nombre);
+            ps.setInt(3, edad);
+            ps.setString(4, ciudad);
+            ps.setDouble(5, nota);
+            ps.setString(6, genero);
+            ps.setString(7, situacion);
+            
+            // BLOQUE 4: Ejecutar la inserción
+            ps.executeUpdate();
+            
+            System.out.println("Alumno insertado correctamente");
+            
+            ps.close();
+            con.close();
+            
+        }catch(SQLException e){
+            System.out.println("Error: " + e.getMessage());
+        }
+        
+    }
+
+}
