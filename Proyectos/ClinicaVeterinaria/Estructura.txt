@@ -1,0 +1,19 @@
+ClinicaVeterinaria
+│
+├── Source Packages
+│   │
+│   ├── conexion
+│   │   └── Conexion.java
+│   │
+│   ├── mascotas
+│   │   ├── ConsultarMascotas.java
+│   │   └── InsertarMascotas.java
+│   │
+│   └── principal
+│       └── Main.java
+│
+├── Libraries
+│   ├── JDK
+│   └── mysql-connector-j-x.x.x.jar
+│
+└── Test Packages
