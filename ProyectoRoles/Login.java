@@ -2,11 +2,17 @@ package vistas;
 
 import conexion.Conexion;
 
-import javax.swing.*;
-import java.awt.*;
+import java.awt.GridLayout;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
+
+import javax.swing.JButton;
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JOptionPane;
+import javax.swing.JPasswordField;
+import javax.swing.JTextField;
 
 public class Login extends JFrame {
 
@@ -16,26 +22,27 @@ public class Login extends JFrame {
 
     public Login() {
 
-        setTitle("Login");
+        setTitle("Inicio de Sesión");
         setSize(350, 200);
         setLocationRelativeTo(null);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
-        JPanel panel = new JPanel(new GridLayout(3, 2, 5, 5));
+        setLayout(new GridLayout(3, 2, 5, 5));
 
-        panel.add(new JLabel("Usuario:"));
+        add(new JLabel("Usuario:"));
+
         txtUsuario = new JTextField();
-        panel.add(txtUsuario);
+        add(txtUsuario);
 
-        panel.add(new JLabel("Contraseña:"));
+        add(new JLabel("Contraseña:"));
+
         txtPassword = new JPasswordField();
-        panel.add(txtPassword);
+        add(txtPassword);
 
         btnLogin = new JButton("Iniciar Sesión");
-        panel.add(new JLabel());
-        panel.add(btnLogin);
 
-        add(panel);
+        add(new JLabel());
+        add(btnLogin);
 
         btnLogin.addActionListener(e -> iniciarSesion());
     }
@@ -46,12 +53,12 @@ public class Login extends JFrame {
         String password = String.valueOf(txtPassword.getPassword());
 
         String sql =
-                "SELECT rol FROM usuarios " +
-                "WHERE usuario = ? AND password = ?";
+                "SELECT rol FROM usuarios "
+                + "WHERE usuario = ? AND password = ?";
 
         try (
                 Connection con = Conexion.conectar();
-                PreparedStatement ps = con.prepareStatement(sql)
+                PreparedStatement ps = con.prepareStatement(sql);
         ) {
 
             ps.setString(1, usuario);
@@ -67,11 +74,17 @@ public class Login extends JFrame {
 
                 if (rol.equalsIgnoreCase("ADMINISTRADOR")) {
 
-                    new VentanaAdministrador().setVisible(true);
+                    VentanaAdministrador admin =
+                            new VentanaAdministrador();
+
+                    admin.setVisible(true);
 
                 } else if (rol.equalsIgnoreCase("CLIENTE")) {
 
-                    new VentanaCliente().setVisible(true);
+                    VentanaCliente cliente =
+                            new VentanaCliente();
+
+                    cliente.setVisible(true);
 
                 }
 
@@ -79,16 +92,16 @@ public class Login extends JFrame {
 
                 JOptionPane.showMessageDialog(
                         this,
-                        "Usuario o contraseña incorrectos");
-
+                        "Usuario o contraseña incorrectos"
+                );
             }
 
-        } catch (Exception ex) {
+        } catch (Exception e) {
 
             JOptionPane.showMessageDialog(
                     this,
-                    "Error: " + ex.getMessage());
-
+                    "Error: " + e.getMessage()
+            );
         }
     }
 }
