@@ -1,0 +1,7 @@
+En este proyecto se desarrolla una aplicación Java llamada InsertarCliente, cuya finalidad es registrar nuevos clientes en una base de datos MySQL llamada tienda.
+
+Para realizar esta operación se utiliza un procedimiento almacenado llamado registrar_cliente, que se crea directamente en MySQL. Este procedimiento recibe dos parámetros: el nombre y el correo electrónico del cliente. Después, ejecuta una instrucción INSERT para guardar esos datos en la tabla clientes.
+
+Desde Java se establece una conexión con la base de datos mediante JDBC, utilizando la clase Connection. Para ejecutar el procedimiento almacenado se utiliza CallableStatement, que permite enviar los datos del cliente y realizar la operación de inserción mediante el método execute().
+
+Una vez ejecutado el procedimiento, el programa muestra un mensaje indicando que el cliente se ha registrado correctamente. Finalmente, se cierran la conexión y los recursos utilizados.
